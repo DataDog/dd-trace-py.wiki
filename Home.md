@@ -15,8 +15,8 @@ ddtrace
 
 ## Documentation
 
-[Public documentation](http://pypi.datadoghq.com/trace/docs/)
-[Dev documentation](http://pypi.datadoghq.com/trace-dev/docs/)
+- [Public documentation](http://pypi.datadoghq.com/trace/docs/)
+- [Dev documentation](http://pypi.datadoghq.com/trace-dev/docs/)
 
 ## Release process
 
