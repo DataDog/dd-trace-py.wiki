@@ -9,6 +9,9 @@ pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index
 Or, inside a `requirements.txt` file:
 
 ```
+# Whatever my other dependencies are
+mock==1.0.1
+# ddtrace dependency with special wheelhouse
 --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html
 ddtrace
 ```
