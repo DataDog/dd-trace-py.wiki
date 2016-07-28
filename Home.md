@@ -47,11 +47,11 @@ A "public" version is a version that we will officially tag and "release" to our
 
 To release a new version:
 
-- on master
+- Checkout and update the `master` branch
 - Increase the package version`__version__` in `ddtrace/__init__.py` (ex: `0.2.1`)
 - Commit
-- Tag with the version `vX.Y.Z` (ex: `v0.2.1`)
-- Push
+- Tag the version in git with the format: `vX.Y.Z` (ex: `v0.2.1`)
+- Push it (`git push ; git push --tags`)
 
 CircleCI will automatically build and push it to a different directory `trace`. This way there is no risk for our "dev" packages to break our users.
 
