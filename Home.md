@@ -1,7 +1,30 @@
-Use CircleCI to manage our versions and deploy wheels automatically.
+## Installation
+
+To install latest ddtrace version: 
+
+`pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html ddtrace` 
+
+Or, inside a `requirements.txt` file:
+
+```
+--find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html
+ddtrace
+```
+
+`pip install -r requirements.txt`.
+
+## Documentation
+
+[Public documentation](http://pypi.datadoghq.com/trace/docs/)
+[Dev documentation](http://pypi.datadoghq.com/trace-dev/docs/)
+
+## Release process
+
+We use CircleCI to manage our versions and deploy wheels automatically.
 The built wheels are pushed to our S3 repo. These are usable as wheelhouses thanks to `mkwheelhouse`. As a result, a single URL has to be added to the pip config/CLI to find `ddtrace`.
 
 Here is the organisation.
+
 
 ### "Dev" versions
 
@@ -12,11 +35,11 @@ dogweb `prod` would use `master` versions of `ddtrace`.
 
 For both staging and dogweb, we will need to manually update the dogweb's `setup.py` to upgrade `ddtrace`. Since ddtrace versions used by staging and prod might evolve independently, I'd suggest to ship the version changes independently (different commit / branch), and to push the `develop` versions only to the `staging` branch.
 
-To keep the repo "not-too-public" (`pypi.datadoghq.com` is a way too common name), put all these wheels in the dir `apm_dev`.
+To keep the repo "not-too-public" (`pypi.datadoghq.com` is a way too common name), put all these wheels in the dir `trace-dev`.
 
 To install the wheel from the version I just pushed.
 
-`pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/apm_dev/index.html ddtrace==0.2.0+develop93` 
+`pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace-dev/index.html ddtrace==0.2.0+develop93` 
 
 ### "Public" versions
 
@@ -30,12 +53,9 @@ To release a new version:
 - Tag with the version `vX.Y.Z` (ex: `v0.2.1`)
 - Push
 
-CircleCI will automatically build and push it to a different directory `apm_unstable`. This way there is no risk for our "dev" packages to break our users.
+CircleCI will automatically build and push it to a different directory `trace`. This way there is no risk for our "dev" packages to break our users.
 
 To install it (example):
 
-`pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/apm_unstable/index.html ddtrace==0.2.1` 
+`pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html ddtrace==0.2.1` 
 
-
-Finally, here is what it looks like when switching dogweb to this new structure:
-https://github.com/DataDog/dogweb/compare/benjamin/ddtrace-wheelhouse
