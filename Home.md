@@ -2,7 +2,9 @@
 
 To install latest ddtrace version: 
 
-`pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html ddtrace` 
+```
+pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html ddtrace
+``` 
 
 Or, inside a `requirements.txt` file:
 
