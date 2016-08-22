@@ -65,3 +65,8 @@ To install it (example):
 
 `pip install --find-links=https://s3.amazonaws.com/pypi.datadoghq.com/trace/index.html ddtrace==0.2.1` 
 
+
+- Update the changelog:
+
+https://github.com/DataDog/dd-trace-py/releases
+
